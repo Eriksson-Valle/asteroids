@@ -12,6 +12,9 @@ def main():
     print(f"Screen width: {SCREEN_WIDTH}")          # Prints resolution
     print(f"Screen height: {SCREEN_HEIGHT}")        # defined in constants.py
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))     # Starts the screen
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
     ship= Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)       # Centers player ship
     while True:         # Game suspended inside while loop
         log_state()
@@ -24,9 +27,11 @@ def main():
 # Not Written By Me--------------------------------------------------
 
         dt = clock.tick(60)/1000    # Sets tick rate
-        ship.update(dt)             # Updates ship data based on input
+        updatable.update(dt)
         pygame.Surface.fill(screen, "black")    # Sets background
-        ship.draw(screen)           # Updates player ship on screen grid
+        for i in updatable:
+            i.draw(screen)
+        #ship.draw(screen)           # Updates player ship on screen grid
         pygame.display.flip()       # Produces frame
 
 
