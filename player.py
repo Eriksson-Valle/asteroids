@@ -43,11 +43,17 @@ class Player(CircleShape):      # Inherets from circleshape.py. Player has .rota
             self.move(dt)
         if keys[pygame.K_s]:
             self.move(-dt)
+        self.shoot_timer -= dt
         if keys[pygame.K_SPACE]:
+        #    self.shoot_timer -= dt
             self.shoot()
 
 
     def shoot(self):
+        if(self.shoot_timer > 0):
+            return
+        else:
+            self.shoot_timer = PLAYER_SHOOT_COOLDOWN_SECONDS
         bullet = Shot(self.position, SHOT_RADIUS)
         bullet.velocity = (pygame.Vector2(0, 1).rotate(self.rotation)) * PLAYER_SHOOT_SPEED
 
