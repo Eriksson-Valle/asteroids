@@ -6,6 +6,8 @@ LINE_WIDTH = 2       # How thick the lines on the player are
 
 PLAYER_TURN_SPEED = 300   # Rate of rotation
 PLAYER_SPEED = 200
+SHOT_RADIUS = 5
+PLAYER_SHOOT_SPEED = 500
 
 ASTEROID_MIN_RADIUS = 20
 ASTEROID_KINDS = 3
