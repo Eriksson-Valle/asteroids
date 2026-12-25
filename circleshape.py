@@ -1,5 +1,7 @@
 import pygame
 
+# Not Written By Me--------------------------------------------------
+#
 # Base class for game objects
 class CircleShape(pygame.sprite.Sprite):
     containers: tuple[pygame.sprite.Group, ...]
@@ -22,3 +24,5 @@ class CircleShape(pygame.sprite.Sprite):
     def update(self, dt: float) -> None:
         # must override
         pass
+#
+# Not Written By Me--------------------------------------------------

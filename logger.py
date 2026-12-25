@@ -1,3 +1,6 @@
+# Not Written By Me--------------------------------------------------
+#
+
 import inspect
 import json
 import math
@@ -151,3 +154,6 @@ def log_event(event_type: str, **details: object) -> None:
         f.write(json.dumps(event) + "\n")
 
     _event_log_initialized = True
+
+#
+# Not Written By Me--------------------------------------------------
