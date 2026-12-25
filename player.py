@@ -1,9 +1,6 @@
 import pygame
 from circleshape import CircleShape
-from constants import PLAYER_RADIUS
-from constants import LINE_WIDTH
-from constants import PLAYER_TURN_SPEED
-from constants import PLAYER_SPEED
+from constants import *
 
 class Player(CircleShape):      # Inherets from circleshape.py. Player has .rotation value
     def __init__(self, x, y):

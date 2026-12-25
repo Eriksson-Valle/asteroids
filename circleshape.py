@@ -1,4 +1,5 @@
 import pygame
+from constants import *
 
 # Not Written By Me--------------------------------------------------
 #
@@ -26,3 +27,6 @@ class CircleShape(pygame.sprite.Sprite):
         pass
 #
 # Not Written By Me--------------------------------------------------
+
+    def collides_with(self, other) -> bool:
+        return (self.radius + other.radius >= pygame.math.Vector2.distance_to(self.position, other.position))
