@@ -25,7 +25,6 @@ def main():
     shots = pygame.sprite.Group()
     Shot.containers = (shots, updatable, drawable)
 
-
     asteroids = pygame.sprite.Group()
     Asteroid.containers = (asteroids, updatable, drawable)
 
@@ -52,7 +51,7 @@ def main():
             for s in shots:
                 if(s.collides_with(a)):
                     log_event("asteroid_shot")
-                    a.kill()
+                    a.split()
                     s.kill()
 
         pygame.Surface.fill(screen, "black")    # Sets background
